@@ -1,0 +1,14 @@
+{
+  "name": "homebase",
+  "version": "1.0.0",
+  "description": "A private, gentle productivity hub: Notion tasks + Google Calendar, a tiny pet, NFC tags, and a burnout-friendly mode.",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=20.12" },
+  "scripts": {
+    "start": "node server.js",
+    "keys": "node scripts/generate-keys.js",
+    "tags": "node scripts/tag-urls.js",
+    "test": "node --test \"test/*.test.js\""
+  }
+}
