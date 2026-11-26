@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-accent="purple" data-mode="normal">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Homebase</title>
+  <meta name="theme-color" content="#f6f4ff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#26244d" media="(prefers-color-scheme: dark)">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Homebase">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Raleway:wght@500;600;700;800&display=swap">
+  <link rel="stylesheet" href="/css/app.css">
+  <script>
+    // Apply the saved look before the first paint, so there is no flash of the wrong theme.
+    try {
+      var p = JSON.parse(localStorage.getItem('hb_prefs') || 'null');
+      if (p) {
+        var t = p.theme === 'auto' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : p.theme;
+        var r = document.documentElement;
+        r.dataset.theme = t === 'dark' ? 'dark' : 'light';
+        r.dataset.accent = p.accent || 'purple';
+        r.dataset.mode = p.mode || 'normal';
+      }
+    } catch (e) { /* ignore */ }
+  </script>
+</head>
+<body>
+  <div id="app" aria-live="polite"></div>
+  <noscript>Homebase needs JavaScript.</noscript>
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>
