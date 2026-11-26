@@ -10,7 +10,7 @@ export const A = {
   events: [], calList: [], route: 'today', open: null, adding: false, showMore: false, bonus: false,
   toastMsg: '', pending: false, loadErr: '', completing: new Set(), tags: null,
   filter: 'all', planMonth: null, planSel: null, sheet: null, gardenOpen: false, pulse: 0,
-  draft: null, dirty: false, settingsSection: 'day', historyDays: 7, careNote: '', hold: false, onLogin: null,
+  draft: null, dirty: false, settingsSection: 'day', historyDays: 7, careNote: '', hold: false, onLogin: null, calErr: '',
 };
 
 export const ROUTES = ['today', 'plan', 'day', 'care', 'moments', 'settings', 'morning', 'evening', 'car', 'pass'];
@@ -188,7 +188,8 @@ export async function refreshEvents(range) {
   for (const [from, to] of ranges) {
     const q = new URLSearchParams({ from: `${addDays(from, -1)}T00:00:00Z`, to: `${addDays(to, 1)}T00:00:00Z` });
     const r = await api('GET', `/api/events?${q}`);
-    if (!r.ok) continue;
+    if (!r.ok) { A.calErr = r.data?.error || 'Could not reach Google Calendar.'; continue; }
+    A.calErr = '';
     // Replace what we had for these days, so events moved or deleted in Google disappear here too.
     const inRange = (e) => { const day = String(e.start).slice(0, 10); return day >= from && day <= to; };
     const byId = new Map(A.events.filter((e) => !inRange(e)).map((e) => [e.id, e]));

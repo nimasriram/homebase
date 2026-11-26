@@ -1,6 +1,6 @@
 // Today: a real task table on the left, the day's schedule on the right.
 import { h, icon } from '../ui.js';
-import { A, S, tz, today, api, commit, render, go, toast, setMode, completeTask, addTask, refreshTasks, field, select, pageHead, visibleCalendars } from '../core.js';
+import { A, S, tz, today, api, commit, render, go, toast, setMode, completeTask, addTask, refreshTasks, refreshEvents, field, select, pageHead, visibleCalendars } from '../core.js';
 import { pickToday, sortByScore, dueLabel, shortDue, categoryOf, templateSteps, CATEGORIES, CATEGORY_LABEL } from '../shared/tasks.js';
 import { goalFor, goalReached, doneCount } from '../shared/game.js';
 import { eventsForDay } from '../shared/messages.js';
@@ -85,6 +85,15 @@ function carePlan() {
     })));
 }
 
+export function calError() {
+  return h('div', { class: 'notice' },
+    h('strong', null, "Couldn't load your calendar"),
+    h('span', { class: 'small' }, A.calErr),
+    /expired|invalid_grant|revoked|bad request|unauthorized|401/i.test(A.calErr) ? h('span', { class: 'small' }, 'Google sign-in has likely expired. Open Settings, then Connections, and connect again.') : null,
+    h('a', { class: 'btn soft small', href: '/api/setup/google/start' }, 'Reconnect Google'),
+    h('button', { class: 'btn small', onclick: async () => { await refreshEvents(); toast(A.calErr ? 'Still not working.' : 'Calendar loaded.'); } }, 'Try again'));
+}
+
 function schedule(day) {
   const evs = eventsForDay(A.events, day, tz(), visibleCalendars());
   const att = attendanceReport(A.events, A.state.attended, S(), day, addDays(day, 1), tz());
@@ -94,7 +103,8 @@ function schedule(day) {
       h('h3', null, 'Schedule'),
       att.list.length ? h('span', { class: 'pill count' }, `${att.went} of ${att.total || 0} went`) : null),
     !A.cfg.google ? h('p', { class: 'muted small' }, 'Connect Google Calendar to see your day.')
-      : !evs.length ? h('p', { class: 'muted center' }, 'A clear day.')
+      : A.calErr ? calError()
+      : !evs.length ? h('p', { class: 'muted center' }, visibleCalendars()[0] === '__none__' ? 'All calendars are hidden. Turn some on in Settings.' : 'A clear day.')
         : h('div', { class: 'ev-list' }, shown.map((e) => eventItem(e))),
     evs.length > shown.length ? h('p', { class: 'muted small center' }, `+${evs.length - shown.length} more`) : null,
     h('button', { class: 'btn soft', onclick: () => go('day', { date: day }) }, 'Open today'));

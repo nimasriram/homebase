@@ -44,6 +44,10 @@
   --yellow-d: #ffe78a;
   --green-d: #a3edc8;
   --shadow: 0 8px 28px rgba(10, 8, 40, .35);
+  /* Yellow mixed into dark purple turns muddy brown, so dark tints stay indigo and keep the color in the text and edge. */
+  --tint-yellow: #4b477e;
+  --tint-pink: #55407a;
+  --tint-green: #35527a;
   color-scheme: dark;
 }
 :root[data-accent="blue"] { --accent: var(--blue); --accent-d: var(--blue-d); }
@@ -133,7 +137,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .card.tint-pink { background: var(--tint-pink); } .card.tint-yellow { background: var(--tint-yellow); } .card.tint-purple { background: var(--tint-purple); }
 .empty { text-align: center; color: var(--muted); padding: 26px 14px; }
 .empty h3 { color: var(--ink); margin-bottom: 4px; }
-.notice { border-radius: 18px; padding: 14px 16px; background: var(--tint-yellow); text-align: center; display: grid; gap: 6px; justify-items: center; }
+.notice { border-radius: 18px; padding: 14px 16px; background: var(--tint-yellow); box-shadow: inset 4px 0 0 var(--yellow); text-align: center; display: grid; gap: 6px; justify-items: center; }
 .say { background: var(--surface-2); border-radius: 16px; padding: 12px 14px; white-space: pre-wrap; overflow-wrap: anywhere; }
 
 .btn { appearance: none; border: 0; background: var(--accent); color: var(--ink); padding: 11px 20px; border-radius: 16px; font-weight: 800; cursor: pointer; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; }

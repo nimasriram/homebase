@@ -6,6 +6,7 @@ import { eventsForDay } from '../shared/messages.js';
 import { fmtDay, dayOf, addDays } from '../shared/time.js';
 import { dueLabel } from '../shared/tasks.js';
 import { eventItem } from '../components.js';
+import { calError } from './today.js';
 
 const loaded = new Set();
 function ensureMonth(grid) {
@@ -52,6 +53,7 @@ export function viewPlan() {
   return [
     pageHead('Plan'),
     !A.cfg.google ? h('div', { class: 'card empty' }, h('h3', null, 'Connect Google Calendar'), h('p', null, 'Add your Google details in the server settings.')) : null,
+    A.calErr ? calError() : null,
     h('div', { class: 'cal-bar' },
       h('button', { class: 'icon-btn', 'aria-label': 'Previous month', onclick: () => move(-1) }, h('span', { style: 'font-size:1.3rem' }, '‹')),
       h('h2', null, grid.label),
